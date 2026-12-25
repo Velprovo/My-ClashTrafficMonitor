@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ClashTrafficMonitor</AssemblyName>
+    <RootNamespace>ClashTrafficMonitor</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>My-ClashTrafficMonitor</Authors>
+    <Description>Clash Verge Rev / Mihomo 机场代理流量监控桌面端软件（微软电脑管家风格原生 WPF + 系统托盘）</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="9.0.4" />
+    <PackageReference Include="SQLitePCLRaw.bundle_winsqlite3" Version="2.1.10" />
+  </ItemGroup>
+
+</Project>

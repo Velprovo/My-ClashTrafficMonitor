@@ -1,0 +1,14 @@
+<UserControl x:Class="ClashTrafficMonitor.Controls.TrafficChartControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Canvas x:Name="ChartCanvas" Background="Transparent" SizeChanged="OnCanvasSizeChanged" ClipToBounds="True" />
+        <TextBlock x:Name="EmptyHint"
+                   Text="暂无该时间段流量记录，保持运行后会自动累计"
+                   Foreground="{StaticResource TextMutedBrush}"
+                   FontSize="12.5"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Visibility="Collapsed" />
+    </Grid>
+</UserControl>
