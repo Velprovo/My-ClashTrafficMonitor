@@ -3,8 +3,9 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:ClashTrafficMonitor.Controls"
         Title="Clash 流量管家 · 机场代理流量监控"
-        Width="1180" Height="740"
-        MinWidth="980" MinHeight="620"
+        Icon="pack://application:,,,/Assets/app.ico"
+        Width="1220" Height="740"
+        MinWidth="1020" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         Closing="OnWindowClosing">
 
@@ -24,10 +25,8 @@
                 <!-- Brand header -->
                 <StackPanel DockPanel.Dock="Top" Margin="4,0,4,16">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border Width="34" Height="34" CornerRadius="9" Background="{StaticResource AccentBlueBrush}">
-                            <TextBlock Text="⇅" Foreground="White" FontSize="18" FontWeight="Bold"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-2,0,0" />
-                        </Border>
+                        <Image Source="pack://application:,,,/Assets/app.ico" Width="36" Height="36"
+                               RenderOptions.BitmapScalingMode="HighQuality" />
                         <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
                             <TextBlock Text="Clash 流量管家" FontSize="14.5" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" />
                             <TextBlock Text="机场代理流量追踪" FontSize="10.5" Foreground="{StaticResource TextMutedBrush}" />
@@ -178,19 +177,30 @@
                     <!-- KPI 4: Airport Subscription Quota -->
                     <Border Style="{StaticResource FluentCard}" Margin="6,0">
                         <StackPanel>
-                            <DockPanel>
-                                <TextBlock Text="当前订阅额度" FontSize="12" FontWeight="Medium" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
-                                <Button Content="刷新" Style="{StaticResource InlineLinkButton}" DockPanel.Dock="Right" Padding="6,2"
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="当前订阅额度" FontSize="12" FontWeight="Medium" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                <Button Grid.Column="1" Content="刷新" Style="{StaticResource InlineLinkButton}" Margin="8,0,0,0" Padding="6,2"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center"
                                         Command="{Binding RefreshSubscriptionsCommand}" />
-                            </DockPanel>
+                            </Grid>
                             <TextBlock Text="{Binding SubNameText}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"
                                        Margin="0,7,0,4" TextTrimming="CharacterEllipsis" />
                             <ProgressBar Style="{StaticResource QuotaProgressBar}" Minimum="0" Maximum="100" Value="{Binding SubPercent, Mode=OneWay}" Margin="0,2,0,5" />
-                            <DockPanel>
-                                <TextBlock Text="{Binding SubUsageText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource AccentBlueBrush}" />
-                                <TextBlock DockPanel.Dock="Right" FontSize="11" Foreground="{StaticResource TextMutedBrush}"
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding SubUsageText}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource AccentBlueBrush}"
+                                           TextTrimming="CharacterEllipsis" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1" FontSize="11" Foreground="{StaticResource TextMutedBrush}"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center"
                                            Text="{Binding SubPercent, StringFormat={}{0:0.0}%}" />
-                            </DockPanel>
+                            </Grid>
                             <TextBlock Text="{Binding SubMetaText}" FontSize="10" Foreground="{StaticResource TextMutedBrush}"
                                        Margin="0,3,0,0" TextTrimming="CharacterEllipsis" />
                         </StackPanel>
@@ -204,17 +214,21 @@
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
-                        <DockPanel Grid.Row="0" Margin="0,0,0,8">
-                            <TextBlock FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}">
+                        <Grid Grid.Row="0" Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center">
                                 <Run Text="流量趋势 · " /><Run Text="{Binding ScopeTitleLabel, Mode=OneWay}" />
                             </TextBlock>
-                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                                 <Border Width="10" Height="10" CornerRadius="2" Background="#F97316" Margin="0,0,5,0" />
                                 <TextBlock Text="上传" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,12,0" />
                                 <Border Width="10" Height="10" CornerRadius="2" Background="#0EA5E9" Margin="0,0,5,0" />
                                 <TextBlock Text="下载" FontSize="11.5" Foreground="{StaticResource TextSecondaryBrush}" />
                             </StackPanel>
-                        </DockPanel>
+                        </Grid>
                         <controls:TrafficChartControl Grid.Row="1" Items="{Binding TrendPoints}" />
                     </Grid>
                 </Border>
@@ -229,18 +243,23 @@
 
                     <Border Grid.Column="0" Style="{StaticResource FluentCard}">
                         <DockPanel>
-                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                                <TextBlock Text="Top 6 耗流进程" FontSize="13.5" FontWeight="SemiBold" />
-                                <Button Content="查看全部 →" Style="{StaticResource InlineLinkButton}" DockPanel.Dock="Right"
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Top 6 耗流进程" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <Button Grid.Column="1" Content="查看全部 →" Style="{StaticResource InlineLinkButton}"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center"
                                         Command="{x:Null}" Click="OnGoToProcessesClick" />
-                            </DockPanel>
+                            </Grid>
                             <DataGrid Style="{StaticResource FluentDataGrid}" ItemsSource="{Binding TopProcesses6}">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="进程" Binding="{Binding ProcessName}" Width="*" />
-                                    <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="82" />
-                                    <DataGridTextColumn Header="下载" Binding="{Binding DownloadDisplay}" Width="82" />
-                                    <DataGridTextColumn Header="占比" Binding="{Binding ShareDisplay}" Width="58" />
-                                    <DataGridTemplateColumn Header="操作" Width="76">
+                                    <DataGridTextColumn Header="进程" Binding="{Binding ProcessName}" Width="*" MinWidth="95" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="74" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="下载" Binding="{Binding DownloadDisplay}" Width="74" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="占比" Binding="{Binding ShareDisplay}" Width="58" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTemplateColumn Header="操作" Width="84" CellStyle="{StaticResource CompactActionCell}">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Button Content="复制直连" Style="{StaticResource InlineLinkButton}"
@@ -256,17 +275,22 @@
 
                     <Border Grid.Column="2" Style="{StaticResource FluentCard}">
                         <DockPanel>
-                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                                <TextBlock Text="Top 6 耗流域名" FontSize="13.5" FontWeight="SemiBold" />
-                                <Button Content="查看全部 →" Style="{StaticResource InlineLinkButton}" DockPanel.Dock="Right"
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Top 6 耗流域名" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <Button Grid.Column="1" Content="查看全部 →" Style="{StaticResource InlineLinkButton}"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center"
                                         Click="OnGoToDomainsClick" />
-                            </DockPanel>
+                            </Grid>
                             <DataGrid Style="{StaticResource FluentDataGrid}" ItemsSource="{Binding TopHosts6}">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="域名 / IP" Binding="{Binding Host}" Width="*" />
-                                    <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="80" />
-                                    <DataGridTextColumn Header="下载" Binding="{Binding DownloadDisplay}" Width="80" />
-                                    <DataGridTemplateColumn Header="操作" Width="76">
+                                    <DataGridTextColumn Header="域名 / IP" Binding="{Binding Host}" Width="*" MinWidth="120" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="76" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="下载" Binding="{Binding DownloadDisplay}" Width="76" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTemplateColumn Header="操作" Width="84" CellStyle="{StaticResource CompactActionCell}">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <Button Content="复制直连" Style="{StaticResource InlineLinkButton}"
@@ -297,15 +321,15 @@
                         <DataGrid Style="{StaticResource FluentDataGrid}" ItemsSource="{Binding Processes}"
                                   SelectedItem="{Binding SelectedProcess, Mode=TwoWay}">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="进程名" Binding="{Binding ProcessName}" Width="210" />
-                                <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="90" />
-                                <DataGridTextColumn Header="下载" Binding="{Binding DownloadDisplay}" Width="90" />
-                                <DataGridTextColumn Header="总计" Binding="{Binding TotalDisplay}" Width="90" />
-                                <DataGridTextColumn Header="上传比" Binding="{Binding UploadRatioDisplay}" Width="68" />
-                                <DataGridTextColumn Header="占比" Binding="{Binding ShareDisplay}" Width="68" />
-                                <DataGridTextColumn Header="主要节点" Binding="{Binding TopNode}" Width="120" />
-                                <DataGridTextColumn Header="主要规则" Binding="{Binding TopRule}" Width="115" />
-                                <DataGridTemplateColumn Header="快捷规则" Width="138">
+                                <DataGridTextColumn Header="进程名" Binding="{Binding ProcessName}" Width="*" MinWidth="130" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="76" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="下载" Binding="{Binding DownloadDisplay}" Width="76" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="总计" Binding="{Binding TotalDisplay}" Width="78" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="上传比" Binding="{Binding UploadRatioDisplay}" Width="58" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="占比" Binding="{Binding ShareDisplay}" Width="62" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="主要节点" Binding="{Binding TopNode}" Width="104" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="主要规则" Binding="{Binding TopRule}" Width="114" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTemplateColumn Header="快捷规则" Width="134" CellStyle="{StaticResource CompactActionCell}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
@@ -330,14 +354,14 @@
                                    Text="{Binding SelectedProcessTitle}" />
                         <DataGrid Style="{StaticResource FluentDataGrid}" ItemsSource="{Binding SelectedProcessHosts}">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="目标域名 / IP" Binding="{Binding Host}" Width="*" />
-                                <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="95" />
-                                <DataGridTextColumn Header="下载" Binding="{Binding DownloadDisplay}" Width="95" />
-                                <DataGridTextColumn Header="总计" Binding="{Binding TotalDisplay}" Width="95" />
-                                <DataGridTextColumn Header="占比" Binding="{Binding ShareDisplay}" Width="70" />
-                                <DataGridTextColumn Header="节点" Binding="{Binding ProxyNode}" Width="120" />
-                                <DataGridTextColumn Header="规则" Binding="{Binding RuleName}" Width="115" />
-                                <DataGridTemplateColumn Header="操作" Width="140">
+                                <DataGridTextColumn Header="目标域名 / IP" Binding="{Binding Host}" Width="*" MinWidth="150" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="78" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="下载" Binding="{Binding DownloadDisplay}" Width="78" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="总计" Binding="{Binding TotalDisplay}" Width="78" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="占比" Binding="{Binding ShareDisplay}" Width="62" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="节点" Binding="{Binding ProxyNode}" Width="104" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="规则" Binding="{Binding RuleName}" Width="114" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTemplateColumn Header="操作" Width="156" CellStyle="{StaticResource CompactActionCell}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
@@ -363,29 +387,35 @@
             <!-- TAB 2: DOMAINS, NODES & RULES -->
             <Grid Grid.Row="1" Visibility="{Binding IsDomainsTab, Converter={StaticResource BoolToVis}}">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="1.65*" />
+                    <ColumnDefinition Width="2.15*" />
                     <ColumnDefinition Width="14" />
-                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" MinWidth="260" />
                 </Grid.ColumnDefinitions>
 
                 <Border Grid.Column="0" Style="{StaticResource FluentCard}">
                     <DockPanel>
-                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                            <TextBlock Text="域名流量排行" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center" />
-                            <TextBox Style="{StaticResource FluentTextBox}" Width="240" DockPanel.Dock="Right"
-                                     ToolTip="输入域名或进程名筛选"
-                                     Text="{Binding DomainSearchText, UpdateSourceTrigger=PropertyChanged}" />
-                            <TextBlock Text="搜索:" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
-                                       DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,6,0" />
-                        </DockPanel>
+                        <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="域名流量排行" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="搜索:" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                                           VerticalAlignment="Center" Margin="0,0,6,0" />
+                                <TextBox Style="{StaticResource FluentTextBox}" Width="200" Height="30" Padding="8,4"
+                                         ToolTip="输入域名或进程名筛选"
+                                         Text="{Binding DomainSearchText, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </Grid>
                         <DataGrid Style="{StaticResource FluentDataGrid}" ItemsSource="{Binding Hosts}">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="域名 / IP" Binding="{Binding Host}" Width="*" />
-                                <DataGridTextColumn Header="关联进程" Binding="{Binding ProcessSummary}" Width="125" />
-                                <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="80" />
-                                <DataGridTextColumn Header="下载" Binding="{Binding DownloadDisplay}" Width="80" />
-                                <DataGridTextColumn Header="规则" Binding="{Binding RuleName}" Width="95" />
-                                <DataGridTemplateColumn Header="直连规则" Width="136">
+                                <DataGridTextColumn Header="域名 / IP" Binding="{Binding Host}" Width="*" MinWidth="135" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="关联进程" Binding="{Binding ProcessSummary}" Width="100" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="72" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="下载" Binding="{Binding DownloadDisplay}" Width="72" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTextColumn Header="规则" Binding="{Binding RuleName}" Width="88" ElementStyle="{StaticResource DataGridCellText}" />
+                                <DataGridTemplateColumn Header="直连规则" Width="134" CellStyle="{StaticResource CompactActionCell}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
@@ -416,9 +446,9 @@
                             <TextBlock DockPanel.Dock="Top" Text="代理节点流量分布" FontSize="13.5" FontWeight="SemiBold" Margin="0,0,0,8" />
                             <DataGrid Style="{StaticResource FluentDataGrid}" ItemsSource="{Binding NodeBreakdown}">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="节点" Binding="{Binding Name}" Width="*" />
-                                    <DataGridTextColumn Header="总计" Binding="{Binding TotalDisplay}" Width="82" />
-                                    <DataGridTextColumn Header="占比" Binding="{Binding ShareDisplay}" Width="58" />
+                                    <DataGridTextColumn Header="节点" Binding="{Binding Name}" Width="*" MinWidth="100" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="总计" Binding="{Binding TotalDisplay}" Width="76" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="占比" Binding="{Binding ShareDisplay}" Width="66" ElementStyle="{StaticResource DataGridCellText}" />
                                 </DataGrid.Columns>
                             </DataGrid>
                         </DockPanel>
@@ -429,9 +459,9 @@
                             <TextBlock DockPanel.Dock="Top" Text="命中规则分布（重点关注 Match）" FontSize="13.5" FontWeight="SemiBold" Margin="0,0,0,8" />
                             <DataGrid Style="{StaticResource FluentDataGrid}" ItemsSource="{Binding RuleBreakdown}">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="规则类型" Binding="{Binding Name}" Width="*" />
-                                    <DataGridTextColumn Header="总计" Binding="{Binding TotalDisplay}" Width="82" />
-                                    <DataGridTextColumn Header="占比" Binding="{Binding ShareDisplay}" Width="58" />
+                                    <DataGridTextColumn Header="规则类型" Binding="{Binding Name}" Width="*" MinWidth="100" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="总计" Binding="{Binding TotalDisplay}" Width="76" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="占比" Binding="{Binding ShareDisplay}" Width="66" ElementStyle="{StaticResource DataGridCellText}" />
                                 </DataGrid.Columns>
                             </DataGrid>
                         </DockPanel>
@@ -442,23 +472,62 @@
             <!-- TAB 3: LIVE CONNECTIONS -->
             <Border Grid.Row="1" Style="{StaticResource FluentCard}" Visibility="{Binding IsLiveTab, Converter={StaticResource BoolToVis}}">
                 <DockPanel>
-                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                        <TextBlock Text="实时活跃连接（每秒刷新）" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center" />
-                        <CheckBox Content="暂停刷新" IsChecked="{Binding PauseLiveRefresh}" DockPanel.Dock="Right"
-                                  VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" />
-                    </DockPanel>
+                    <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="实时活跃连接（每秒刷新）" FontSize="13.5" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        <CheckBox Grid.Column="1" Content="暂停刷新" IsChecked="{Binding PauseLiveRefresh}"
+                                  HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </Grid>
                     <DataGrid Style="{StaticResource FluentDataGrid}" ItemsSource="{Binding LiveConnections}">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="进程" Binding="{Binding ProcessName}" Width="165" />
-                            <DataGridTextColumn Header="目标地址" Binding="{Binding HostWithPort}" Width="*" />
-                            <DataGridTextColumn Header="协议" Binding="{Binding Network}" Width="52" />
-                            <DataGridTextColumn Header="分类" Binding="{Binding CategoryDisplay}" Width="72" />
-                            <DataGridTextColumn Header="节点" Binding="{Binding ProxyNode}" Width="105" />
-                            <DataGridTextColumn Header="上传速率" Binding="{Binding UploadSpeedDisplay}" Width="86" />
-                            <DataGridTextColumn Header="下载速率" Binding="{Binding DownloadSpeedDisplay}" Width="86" />
-                            <DataGridTextColumn Header="已上传" Binding="{Binding UploadDisplay}" Width="78" />
-                            <DataGridTextColumn Header="已下载" Binding="{Binding DownloadDisplay}" Width="78" />
-                            <DataGridTemplateColumn Header="操作" Width="64">
+                            <DataGridTextColumn Header="进程" Binding="{Binding ProcessName}" Width="140" ElementStyle="{StaticResource DataGridCellText}" />
+                            <DataGridTextColumn Header="目标地址" Binding="{Binding HostWithPort}" Width="*" MinWidth="155" ElementStyle="{StaticResource DataGridCellText}" />
+                            <DataGridTextColumn Header="协议" Binding="{Binding Network}" Width="48" ElementStyle="{StaticResource DataGridCellText}" />
+                            <DataGridTemplateColumn Header="分类" Width="82">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="#FEE2E2" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding CategoryDisplay}" Value="机场代理">
+                                                            <Setter Property="Background" Value="#EBF4FC" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding CategoryDisplay}" Value="直连">
+                                                            <Setter Property="Background" Value="#F1F5F9" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding CategoryDisplay}" FontSize="11.5" FontWeight="Medium">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{StaticResource DangerRedBrush}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding CategoryDisplay}" Value="机场代理">
+                                                                <Setter Property="Foreground" Value="{StaticResource AccentBlueBrush}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding CategoryDisplay}" Value="直连">
+                                                                <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="节点" Binding="{Binding ProxyNode}" Width="96" ElementStyle="{StaticResource DataGridCellText}" />
+                            <DataGridTextColumn Header="上传速率" Binding="{Binding UploadSpeedDisplay}" Width="80" ElementStyle="{StaticResource DataGridCellText}" />
+                            <DataGridTextColumn Header="下载速率" Binding="{Binding DownloadSpeedDisplay}" Width="80" ElementStyle="{StaticResource DataGridCellText}" />
+                            <DataGridTextColumn Header="已上传" Binding="{Binding UploadDisplay}" Width="82" ElementStyle="{StaticResource DataGridCellText}" />
+                            <DataGridTextColumn Header="已下载" Binding="{Binding DownloadDisplay}" Width="82" ElementStyle="{StaticResource DataGridCellText}" />
+                            <DataGridTemplateColumn Header="操作" Width="62" CellStyle="{StaticResource CompactActionCell}">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Button Content="断开" Style="{StaticResource DangerInlineButton}"
@@ -489,7 +558,7 @@
 
                                 <Grid Margin="0,0,0,8">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="168" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Text="滑动检测窗口（分钟）：" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" />
@@ -497,7 +566,7 @@
                                 </Grid>
                                 <Grid Margin="0,0,0,8">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="168" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Text="单进程上传阈值（MB）：" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" />
@@ -505,7 +574,7 @@
                                 </Grid>
                                 <Grid Margin="0,0,0,8">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="168" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Text="单进程总流量阈值（MB）：" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" />
@@ -513,7 +582,7 @@
                                 </Grid>
                                 <Grid Margin="0,0,0,14">
                                     <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="150" />
+                                        <ColumnDefinition Width="168" />
                                         <ColumnDefinition Width="*" />
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Text="预警冷却时间（分钟）：" VerticalAlignment="Center" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" />
@@ -552,20 +621,27 @@
                     <!-- Subscriptions Card -->
                     <Border Style="{StaticResource FluentCard}" Margin="0,0,0,14">
                         <DockPanel>
-                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                                <TextBlock Text="已读取的 Clash Verge 订阅额度（仅本地只读，不含订阅链接与 Token）" FontSize="13.5" FontWeight="SemiBold" />
-                                <Button Content="刷新订阅" Style="{StaticResource SubtleButton}" DockPanel.Dock="Right" Command="{Binding RefreshSubscriptionsCommand}" />
-                            </DockPanel>
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="已读取的 Clash Verge 订阅额度（仅本地只读，不含订阅链接与 Token）" FontSize="13.5" FontWeight="SemiBold"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                                <Button Grid.Column="1" Content="刷新订阅" Style="{StaticResource SubtleButton}"
+                                        HorizontalAlignment="Right" VerticalAlignment="Center"
+                                        Command="{Binding RefreshSubscriptionsCommand}" />
+                            </Grid>
                             <DataGrid Style="{StaticResource FluentDataGrid}" ItemsSource="{Binding Subscriptions}" MaxHeight="200">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="订阅名称" Binding="{Binding Name}" Width="*" />
-                                    <DataGridTextColumn Header="当前使用" Binding="{Binding CurrentDisplay}" Width="78" />
-                                    <DataGridTextColumn Header="已用上传" Binding="{Binding UploadDisplay}" Width="95" />
-                                    <DataGridTextColumn Header="已用下载" Binding="{Binding DownloadDisplay}" Width="95" />
-                                    <DataGridTextColumn Header="总配额" Binding="{Binding TotalDisplay}" Width="95" />
-                                    <DataGridTextColumn Header="占比" Binding="{Binding UsagePercent, StringFormat={}{0:0.0}%}" Width="70" />
-                                    <DataGridTextColumn Header="到期时间" Binding="{Binding ExpireDisplay}" Width="105" />
-                                    <DataGridTextColumn Header="最后同步" Binding="{Binding UpdatedDisplay}" Width="105" />
+                                    <DataGridTextColumn Header="订阅名称" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="当前使用" Binding="{Binding CurrentDisplay}" Width="78" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="已用上传" Binding="{Binding UploadDisplay}" Width="95" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="已用下载" Binding="{Binding DownloadDisplay}" Width="95" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="总配额" Binding="{Binding TotalDisplay}" Width="95" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="占比" Binding="{Binding UsagePercent, StringFormat={}{0:0.0}%}" Width="70" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="到期时间" Binding="{Binding ExpireDisplay}" Width="105" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="最后同步" Binding="{Binding UpdatedDisplay}" Width="105" ElementStyle="{StaticResource DataGridCellText}" />
                                 </DataGrid.Columns>
                             </DataGrid>
                         </DockPanel>
@@ -577,11 +653,11 @@
                             <TextBlock DockPanel.Dock="Top" Text="异常预警历史记录" FontSize="13.5" FontWeight="SemiBold" Margin="0,0,0,8" />
                             <DataGrid Style="{StaticResource FluentDataGrid}" ItemsSource="{Binding Alerts}" MinHeight="140" MaxHeight="260">
                                 <DataGrid.Columns>
-                                    <DataGridTextColumn Header="时间" Binding="{Binding TimeDisplay}" Width="125" />
-                                    <DataGridTextColumn Header="进程" Binding="{Binding ProcessName}" Width="155" />
-                                    <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="82" />
-                                    <DataGridTextColumn Header="总计" Binding="{Binding TotalDisplay}" Width="82" />
-                                    <DataGridTextColumn Header="详情" Binding="{Binding Message}" Width="*" />
+                                    <DataGridTextColumn Header="时间" Binding="{Binding TimeDisplay}" Width="125" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="进程" Binding="{Binding ProcessName}" Width="155" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="上传" Binding="{Binding UploadDisplay}" Width="82" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="总计" Binding="{Binding TotalDisplay}" Width="82" ElementStyle="{StaticResource DataGridCellText}" />
+                                    <DataGridTextColumn Header="详情" Binding="{Binding Message}" Width="*" ElementStyle="{StaticResource DataGridCellText}" />
                                 </DataGrid.Columns>
                             </DataGrid>
                         </DockPanel>

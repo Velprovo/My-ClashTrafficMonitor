@@ -24,6 +24,13 @@
    - 一键复制 `PROCESS-NAME`、`DOMAIN`、`DOMAIN-SUFFIX`（或 IPv4 的 `IP-CIDR`）规则。
    - 支持加入导出清单，一键生成可直接粘贴到 Clash Verge Rev 全局覆写（Merge）的 `prepend-rules:` YAML 片段。
 
+## 直接下载运行（推荐）
+
+前往 [GitHub Releases](https://github.com/Velprovo/My-ClashTrafficMonitor/releases) 下载对应版本，无需拉取源码或编译：
+
+- **`ClashTrafficMonitor-v*-win-x64-standalone.exe`（推荐）**：独立单文件版，已内置 .NET 运行时，下载后直接双击运行，无需安装任何环境。
+- **`ClashTrafficMonitor-v*-win-x64-lite.exe`**：轻量单文件版（体积更小），需本机已安装 `.NET 10 Desktop Runtime`。
+
 ## 构建与运行
 
 需要 `.NET 10 SDK`（Windows）。

@@ -1,0 +1,90 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.1.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Determine release tag
+        id: meta
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.event_name }}" -eq "workflow_dispatch") { "${{ inputs.tag }}" } else { "${{ github.ref_name }}" }
+          if (-not $tag) { throw "Release tag could not be determined." }
+          echo "tag=$tag" >> $env:GITHUB_OUTPUT
+
+      - name: Restore & Test
+        shell: pwsh
+        run: |
+          dotnet restore ClashTrafficMonitor.sln
+          dotnet test ClashTrafficMonitor.sln -c Release --no-restore
+
+      - name: Publish standalone and lite single-file executables
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.meta.outputs.tag }}"
+          New-Item -ItemType Directory -Force -Path publish | Out-Null
+
+          dotnet publish src/ClashTrafficMonitor/ClashTrafficMonitor.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=none -p:DebugSymbols=false `
+            -o publish/standalone
+          Copy-Item publish/standalone/ClashTrafficMonitor.exe "publish/ClashTrafficMonitor-$tag-win-x64-standalone.exe" -Force
+
+          dotnet publish src/ClashTrafficMonitor/ClashTrafficMonitor.csproj `
+            -c Release -r win-x64 --self-contained false `
+            -p:PublishSingleFile=true `
+            -p:DebugType=none -p:DebugSymbols=false `
+            -o publish/lite
+          Copy-Item publish/lite/ClashTrafficMonitor.exe "publish/ClashTrafficMonitor-$tag-win-x64-lite.exe" -Force
+
+          Get-ChildItem "publish/ClashTrafficMonitor-$tag-win-x64-*.exe" | Select-Object Name, Length
+
+      - name: Create or update GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ steps.meta.outputs.tag }}"
+          $standalone = "publish/ClashTrafficMonitor-$tag-win-x64-standalone.exe"
+          $lite = "publish/ClashTrafficMonitor-$tag-win-x64-lite.exe"
+
+          $existing = gh release view $tag --json assets 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            $assets = ($existing | ConvertFrom-Json).assets | ForEach-Object { $_.name }
+            $toUpload = @()
+            if ($assets -notcontains (Split-Path -Leaf $standalone)) { $toUpload += $standalone }
+            if ($assets -notcontains (Split-Path -Leaf $lite)) { $toUpload += $lite }
+            if ($toUpload.Count -gt 0) {
+              gh release upload $tag @toUpload
+            } else {
+              Write-Host "Release $tag already contains both executables; skipping upload."
+            }
+          } else {
+            gh release create $tag $standalone $lite --generate-notes --title "$tag"
+          }
